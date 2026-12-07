@@ -11,7 +11,8 @@
       ["Mes jeux", "jeux.html"],
       ["Planning", "planning.html"],
       ["Livre d’or", "livre-or.html"],
-      ["Contact", "contact.html"]
+      ["Contact", "contact.html"],
+      ["Furioz Compagnie", "https://furioz-compagnie.com"]
     ]
   };
 
@@ -19,14 +20,14 @@
     "index.html": {
       code: "REDDICE // STREAM HUB",
       title: "Je suis <em>RedDice</em>.",
-      copy: "Bienvenue dans mon univers. Je stream ce qui me passionne : du multigaming, des aventures qui marquent, des découvertes, du catch en réaction et surtout des moments à partager.",
+      copy: "Streamer depuis 2016, je partage mes sessions multigaming, mes découvertes et mes aventures avec une communauté qui aime autant l’immersion que les bons délires. Bienvenue dans mon univers : L’immersion ou rien.",
       tags: ["MULTIGAMING", "IMMERSION", "COMMUNAUTÉ"],
       secondary: ["Voir mon planning", "planning.html"]
     },
     "bio.html": {
       code: "01 // IDENTITÉ DU JOUEUR",
       title: "Derrière <em>RedDice</em>, il y a Cédric.",
-      copy: "Je suis Cédric. Ici, je te raconte qui je suis, ce qui m’anime et pourquoi le streaming est devenu mon terrain d’expression. Jeux vidéo, culture geek et Furioz Compagnie font partie de mon histoire.",
+      copy: "Je suis Cédric, streamer depuis 2016. De ma première chaîne YouTube cdriclivegames à mes périodes Hasuke et Hasukegames, jusqu’à RedDice et la création de Furioz Compagnie : voici mon parcours.",
       tags: ["CÉDRIC", "STREAMER", "FURIOZ COMPAGNIE"],
       secondary: ["Découvrir mon setup", "setup.html"]
     },
@@ -102,6 +103,17 @@
     "404.html": "RedDice — Signal perdu"
   };
 
+  const PAGE_DESCRIPTIONS = {
+    "index.html": "RedDice, streamer multigaming depuis 2016. Jeux vidéo, culture geek, lives Twitch et Furioz Compagnie. L’immersion ou rien.",
+    "bio.html": "Découvre Cédric, alias RedDice : streamer depuis 2016, anciennement cdriclivegames, Hasuke et Hasukegames, créateur de Furioz Compagnie.",
+    "setup.html": "Découvre le setup gaming et streaming de RedDice : matériel, configuration et environnement de jeu.",
+    "jeux.html": "Parcours la bibliothèque de plus de 700 jeux de RedDice, référencés sur Steam, Epic Games, GOG, EA et Ubisoft.",
+    "planning.html": "Retrouve les prochains lives Twitch de RedDice, les sessions spéciales et les rediffusions.",
+    "livre-or.html": "Laisse un message à RedDice : souvenirs de live, recommandations, avis et petits mots de la communauté.",
+    "contact.html": "Contacter RedDice pour une collaboration, un événement, une convention ou un projet autour du gaming et du streaming.",
+    "sitemap.html": "Accède aux pages du site officiel RedDice : bio, setup, bibliothèque de jeux, planning, livre d’or et contact."
+  };
+
   const NAV_LABELS = new Set([
     "accueil", "home", "bio", "setup", "setup pcb rgb", "mes jeux", "jeux",
     "planning", "livre d'or", "livre d’or", "contact", "admin", "sitemap", "plan du site"
@@ -138,9 +150,34 @@
     if (!document.querySelector('meta[name="theme-color"]')) {
       const meta = document.createElement("meta");
       meta.name = "theme-color";
-      meta.content = "#06080d";
+      meta.content = "#05070d";
       document.head.appendChild(meta);
     }
+
+    const description = PAGE_DESCRIPTIONS[PAGE] || "RedDice — streamer multigaming depuis 2016, créateur de Furioz Compagnie.";
+    let descriptionTag = document.querySelector('meta[name="description"]');
+    if (!descriptionTag) {
+      descriptionTag = document.createElement("meta");
+      descriptionTag.name = "description";
+      document.head.appendChild(descriptionTag);
+    }
+    descriptionTag.content = description;
+
+    const setProperty = (property, content) => {
+      let meta = document.querySelector(`meta[property="${property}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("property", property);
+        document.head.appendChild(meta);
+      }
+      meta.content = content;
+    };
+    setProperty("og:type", "website");
+    setProperty("og:site_name", "RedDice");
+    setProperty("og:title", document.title);
+    setProperty("og:description", description);
+    setProperty("og:url", `https://${SITE.domain}${PAGE === "index.html" ? "/" : `/${PAGE}`}`);
+    setProperty("og:image", `https://${SITE.domain}/assets/logo-main.png`);
   }
 
   function addSafeExternalLinks(scope = document) {
@@ -154,6 +191,15 @@
         anchor.dataset.rdLinkReady = "1";
       } catch { /* Ignore malformed links. */ }
     });
+  }
+
+  function injectAmbient() {
+    if (document.getElementById("rd-ambient")) return;
+    const ambient = document.createElement("div");
+    ambient.id = "rd-ambient";
+    ambient.className = "rd-ambient";
+    ambient.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(ambient, document.body.firstChild);
   }
 
   function injectHeader() {
@@ -170,7 +216,7 @@
           <img src="assets/logo-main.png" alt="Logo RedDice" width="1600" height="1600" decoding="async">
           <span class="rd-brand-copy">
             <span class="rd-brand-name">REDDICE<span class="rd-brand-cursor">_</span></span>
-            <span class="rd-brand-sub">STREAMER // MULTIGAMING</span>
+            <span class="rd-brand-sub">STREAMER // DEPUIS 2016</span>
           </span>
         </a>
         <button class="rd-menu-toggle" type="button" aria-expanded="false" aria-controls="rd-main-nav" aria-label="Ouvrir le menu">
@@ -179,7 +225,7 @@
         <nav class="rd-nav" id="rd-main-nav" aria-label="Navigation principale"></nav>
         <div class="rd-status" title="Navigation du site">
           <span class="rd-status-dot" aria-hidden="true"></span>
-          <span>STREAM HUB</span>
+          <span>SIGNAL ACTIF // 2016—${new Date().getFullYear()}</span>
         </div>
       </div>`;
 
@@ -309,7 +355,7 @@
         <div class="rd-footer-brand">
           <div class="rd-footer-name">REDDICE <span>// STREAM HUB</span></div>
           <div class="rd-footer-meta">© ${new Date().getFullYear()} CÉDRIC · REDDICE · FURIOZ COMPAGNIE</div>
-          <p>Je joue, je découvre, je partage. L’immersion ou rien.</p>
+          <p>Streamer depuis 2016 · Anciennes identités : cdriclivegames, Hasuke / Hasukegames. Je joue, je découvre, je partage. L’immersion ou rien.</p>
         </div>
         <div class="rd-footer-links">
           <a href="./">Accueil</a><a href="bio.html">Bio</a><a href="setup.html">Setup</a>
@@ -321,6 +367,77 @@
       </div>
       <div class="rd-footer-accent" aria-hidden="true"></div>`;
     document.body.appendChild(footer);
+  }
+
+  function injectCreatorStory() {
+    if (PAGE !== "bio.html" || document.querySelector(".rd-creator-journey")) return;
+    const section = document.createElement("section");
+    section.className = "rd-creator-journey";
+    section.setAttribute("aria-labelledby", "rd-creator-journey-title");
+    section.innerHTML = `
+      <div class="rd-creator-journey-topline"><span>REDDICE // ORIGIN LOG</span><span>CREATOR PROFILE · 2016—NOW</span></div>
+      <div class="rd-creator-journey-heading">
+        <div><p class="rd-creator-eyebrow">MON PARCOURS // HORS LIGNE, MAIS JAMAIS À L’ARRÊT</p><h2 id="rd-creator-journey-title">Une passion, plusieurs pseudos. <em>Une même énergie.</em></h2>
+          <p>Je crée du contenu et je partage ma passion du jeu vidéo depuis 2016. Les noms ont changé, l’envie de jouer, de rencontrer et de construire une communauté est toujours là.</p></div>
+        <div class="rd-creator-age"><span>PLAYER AGE</span><strong data-rd-age>33</strong><small>ANS // CÉDRIC</small></div>
+      </div>
+      <div class="rd-creator-timeline">
+        <article class="rd-creator-milestone"><span class="rd-creator-index">01 // PREMIERS CONTENUS</span><strong>2016</strong><h3>cdriclivegames</h3><p>Ma toute première chaîne YouTube. C’est là que je commence à publier mes contenus et à donner une place concrète à ma passion.</p><span class="rd-creator-tag">YOUTUBE · PREMIÈRE CHAÎNE</span></article>
+        <article class="rd-creator-milestone"><span class="rd-creator-index">02 // IDENTITÉ GAMING</span><strong>HASUKE</strong><h3>Hasuke / Hasukegames</h3><p>Une autre étape de mon parcours, avec un pseudo qui a accompagné mes aventures et mes années de joueur.</p><span class="rd-creator-tag">ANCIENS PSEUDOS</span></article>
+        <article class="rd-creator-milestone"><span class="rd-creator-index">03 // TRANSMISSION EN LIVE</span><strong>REDDICE</strong><h3>Le live, régulièrement.</h3><p>Aujourd’hui, je stream régulièrement sur Twitch. Multigaming, découvertes, culture geek et moments communautaires : je joue pour partager l’expérience.</p><a class="rd-creator-tag rd-creator-link" href="https://twitch.tv/reddice_stream" target="_blank" rel="noopener noreferrer">TWITCH // REDDICE_STREAM ↗</a></article>
+        <article class="rd-creator-milestone rd-creator-milestone-featured"><span class="rd-creator-index">04 // CONSTRUIRE ENSEMBLE</span><strong>FURIOZ</strong><h3>Furioz Compagnie</h3><p>J’ai aussi créé Furioz Compagnie : un collectif de streamers et de créateurs qui avance ensemble, partage des projets et fait vivre une communauté.</p><a class="rd-creator-tag rd-creator-link" href="https://furioz-compagnie.com" target="_blank" rel="noopener noreferrer">DÉCOUVRIR LE COLLECTIF ↗</a></article>
+      </div>
+      <div class="rd-creator-journey-bottom"><span>NOUS SOMMES PLUS QUE NOS PSEUDOS.</span><a href="contact.html">UN PROJET, UNE CONVENTION, UNE COLLAB ? CONTACTE-MOI <b>↗</b></a></div>`;
+    const root = document.getElementById("root");
+    const footer = document.querySelector(".rd-footer");
+    if (footer) footer.parentNode.insertBefore(section, footer);
+    else if (root?.parentNode) root.parentNode.insertBefore(section, root.nextSibling);
+
+    const age = section.querySelector("[data-rd-age]");
+    if (age) {
+      const now = new Date();
+      let years = now.getFullYear() - 1993;
+      if (now.getMonth() < 3 || (now.getMonth() === 3 && now.getDate() < 26)) years--;
+      age.textContent = String(years);
+    }
+  }
+
+  function addHudCursor() {
+    if (document.getElementById("rd-hud-cursor")) return;
+    const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!canHover || reducedMotion) return;
+
+    const cursor = document.createElement("div");
+    cursor.id = "rd-hud-cursor";
+    cursor.className = "rd-hud-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML = '<span class="rd-cursor-orbit"></span><span class="rd-cursor-core"></span><span class="rd-cursor-cross rd-cursor-cross-x"></span><span class="rd-cursor-cross rd-cursor-cross-y"></span>';
+    document.body.appendChild(cursor);
+    document.body.classList.add("rd-custom-cursor-enabled");
+
+    let frame = 0;
+    let pointerX = -100;
+    let pointerY = -100;
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      cursor.classList.add("is-visible");
+      if (!frame) frame = requestAnimationFrame(() => {
+        cursor.style.left = `${pointerX}px`;
+        cursor.style.top = `${pointerY}px`;
+        frame = 0;
+      });
+    }, { passive: true });
+    document.addEventListener("pointerover", (event) => {
+      if (event.target.closest?.('a,button,input,textarea,select,[role="button"],[tabindex]:not([tabindex="-1"])')) cursor.classList.add("is-hovering");
+      else cursor.classList.remove("is-hovering");
+    }, { passive: true });
+    document.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"), { passive: true });
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"), { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"), { passive: true });
+    window.addEventListener("blur", () => cursor.classList.remove("is-visible", "is-pressed"));
   }
 
   function fixBioPhoto() {
@@ -460,9 +577,12 @@
 
   function start() {
     setMeta();
+    injectAmbient();
     injectHeader();
     injectPageHero();
     injectFooter();
+    injectCreatorStory();
+    addHudCursor();
     addScrollProgress();
     addSafeExternalLinks();
     smoothNavigation();

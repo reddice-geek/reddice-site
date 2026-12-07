@@ -28,3 +28,22 @@ Les API, données JSON, `vercel.json`, `script.js` et le script `cyberpunk-fixes
 La prévisualisation complète du navigateur et le test du lecteur Twitch sur le domaine de production doivent encore être faits après déploiement. Twitch exige que le domaine réel figure dans le paramètre `parent`.
 ## Mise à jour géographique — Bourges (Cher, 18)
 Les références géographiques du site indiquent désormais Bourges et le Cher (18). Les coordonnées géographiques détaillées ont été retirées de l’affichage au profit de la seule localisation déclarée.
+
+
+## Mise à jour V3 — REDDICE NEON HUD 2026
+
+- Identité cyberpunk renforcée sur toutes les pages publiques : fond technique animé, grille lumineuse, balayage HUD, contraste cyan/violet/orange et composants harmonisés.
+- Curseur réticule gaming ajouté sur les appareils desktop à pointeur précis ; il est désactivé sur tactile et lorsque la préférence de réduction des animations est active.
+- Menu partagé enrichi avec un accès direct à Furioz Compagnie ; navigation repliable conservée sur les écrans plus étroits.
+- Profil bio complété : streamer depuis 2016, première chaîne YouTube `cdriclivegames`, anciens pseudos `Hasuke` et `Hasukegames`, activité Twitch régulière et création de Furioz Compagnie. L’âge est calculé automatiquement pour rester à jour dans le temps.
+- Page Mes jeux reconstruite autour de `data/games.json`, désormais source unique : les 777 entrées et les 5 plateformes sont chargées à la demande ; recherche, filtres, tri et pagination fonctionnent sur cette liste. La liste codée en dur qui existait dans la page a été retirée.
+- Métadonnées de partage et descriptions par page ajoutées pour faciliter la présentation du site et le partage des liens.
+- Les API, les données du planning, le livre d’or, le contact, les rediffusions Twitch et les paramètres Vercel restent préservés.
+
+## Vérifications V3
+
+- Vérification syntaxique Node.js des scripts JavaScript partagés et du nouveau module de bibliothèque.
+- Analyse CSS sans erreur de parsing sur `site-global.css` et `site-polish.css`.
+- Bibliothèque JSON relue : 777 jeux répartis sur Steam (332), Epic Games (231), GOG (118), EA (46) et Ubisoft (50).
+- Vérification de présence des feuilles de style et du script commun sur les pages du site.
+- Le rendu Twitch en production et la prévisualisation réelle sur le domaine `reddicestream.com` restent à vérifier après déploiement.
